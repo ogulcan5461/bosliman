@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Boş Liman'a Doğru</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #a2d4f2;
+      overflow: hidden;
+      text-align: center;
+      transition: background 2s ease;
+    }
+
+    h1, p {
+      margin-top: 40px;
+      color: #003366;
+    }
+
+    .buttons {
+      margin-top: 30px;
+    }
+
+    button {
+      font-size: 1em;
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .evet { background-color: #0077b6; color: white; }
+    .hayir { background-color: #e63946; color: white; }
+    button:hover { transform: scale(1.05); }
+
+    .heart {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      color: red;
+      animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .zarf {
+      position: relative;
+      width: 320px;
+      margin: 50px auto;
+      perspective: 1000px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .kapak {
+      width: 100%;
+      height: 200px;
+      background-color: #ffb6c1;
+      transform-origin: top;
+      transition: transform 2s ease;
+      z-index: 2;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .zarf.acildi .kapak {
+      transform: rotateX(-180deg);
+    }
+
+    .icerik {
+      background-color: #fff0f5;
+      padding: 20px;
+      border: 2px solid #ffb6c1;
+      border-radius: 12px;
+      font-style: italic;
+      color: #5a2a2a;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 2s ease 2s;
+    }
+
+    .zarf.acildi .icerik {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <img src="C:\Users\PC\Desktop\boşliman\gemi-fotor-bg-remover-20251117232812.png" alt="Gemi" class="gemi" width="140" >
+  <h1>Kalbim bir liman gibi...</h1>
+  <p>Seninle demir atmak istiyor.<br>Benimle çıkar mısın?</p>
+
+  <div class="buttons">
+    <button class="evet" onclick="cevap(true)">Evet ⚓</button>
+    <button class="hayir" onclick="cevap(false)">Hayır 💔</button>
+  </div>
+
+  <div class="zarf" onclick="zarfAc()">
+  <div class="kapak">
+    <span class="kalp">❤️</span>
+    <span class="etiket">Tıkla ve aç</span>
+  </div>
+  <div class="icerik">
+    <p>
+      Sevgilim <br><br>
+      Seni tanıdığım günden beri içimde bir liman oluştu. Dalgalar ne kadar sert eserse essin, senin gülüşünle sakinleşen bir denizim artık.<br><br>
+      Bu sadece bir teklif değil, birlikte yazacağımız bir hikâyenin ilk satırı...<br><br>
+      Benimle bu yolculuğa var mısın?<br><br>
+      — Oğulcan ⚓
+    </p>
+  </div>
+</div>
+
+  <audio id="bosliman" src="C:\Users\PC\Desktop\boşliman\Rahatlatıcı Okyanus Dalgası Sesleri.mp3"></audio>
+  <audio id="dalgasesi" src="C:\Users\PC\Desktop\boşliman\Boş Liman [Official 4K Video] - Boş Liman.mp3"></audio>
+
+  <script>
+    function cevap(seviyor) {
+      if (seviyor) {
+        alert("Kalbim artık boş bir liman değil...\nSeninle doldu 💖");
+        document.body.style.background = "linear-gradient(to bottom, #ffdde1, #ee9ca7)";
+        yagdirKalpler();
+        document.querySelector(".zarf").style.display = "block";
+      } else {
+        alert("Gemi limana yanaşamadı...\nKalbim dalgalarla boğuşuyor 💔");
+      }
+    }
+
+    function zarfAc() {
+      const zarf = document.querySelector(".zarf");
+      const muzik = document.getElementById("bosliman");
+      const dalga = document.getElementById("dalgasesi");
+
+      zarf.classList.add("acildi");
+      muzik.play();
+      dalga.play();
+    }
+
+    function yagdirKalpler() {
+      for (let i = 0; i < 30; i++) {
+        let kalp = document.createElement("div");
+        kalp.className = "heart";
+        kalp.style.left = Math.random() * 100 + "vw";
+        kalp.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        kalp.innerText = "❤️";
+        document.body.appendChild(kalp);
+        setTimeout(() => kalp.remove(), 5000);
+      }
+    }
+  </script>
+</body>
+</html>

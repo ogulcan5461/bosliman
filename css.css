@@ -1,0 +1,69 @@
+.zarf {
+  position: relative;
+  width: 320px;
+  margin: 50px auto;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.kapak {
+  width: 100%;
+  height: 200px;
+  background-color: #ffb6c1;
+  transform-origin: top;
+  transition: transform 2s ease;
+  z-index: 2;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.zarf.acildi .kapak {
+  transform: rotateX(-180deg);
+}
+
+.icerik {
+  background-color: #fff0f5;
+  padding: 20px;
+  border: 2px solid #ffb6c1;
+  border-radius: 12px;
+  font-style: italic;
+  color: #5a2a2a;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 2s ease 2s;
+}
+
+.zarf.acildi .icerik {
+  opacity: 1;
+}
+.kalp {
+  font-size: 36px;
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: kalpAt 1.5s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.etiket {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  color: white;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  pointer-events: none;
+}
+
+@keyframes kalpAt {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.2); }
+}
